@@ -13,45 +13,41 @@ export default function CertificatesLight() {
   ];
 
   return (
-    <section id="certificates" className="bg-[#fcfcfc] py-24 font-sans border-t-4 border-black">
+    <section id="certificates" className="bg-[#F9F5F2] py-24 font-sans border-b-4 border-[#282825]">
       <div className="max-w-[1400px] mx-auto px-4 md:px-8">
 
-        {/* Section Header */}
-        <div className="inline-block bg-cyan-400 px-4 py-2 border-4 border-black mb-6">
-            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-black">
+        <div className="inline-block bg-white px-6 py-2 border-4 border-[#282825] mb-8 shadow-[6px_6px_0px_0px_#282825] -rotate-2">
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter text-[#282825]">
               Credentials
             </h2>
         </div>
 
-        {/* Description */}
-        <p className="text-lg md:text-xl font-bold text-black/60 max-w-2xl min-h-[4rem] leading-tight mb-16">
+        <p className="text-xl md:text-2xl font-bold text-[#282825]/80 max-w-3xl min-h-[5rem] leading-relaxed mb-16">
           {displayed}
-          <span className="animate-pulse ml-1 text-cyan-600 font-black">|</span>
+          <span className="animate-pulse ml-2 text-white bg-[#282825] px-1 font-black inline-block">_</span>
         </p>
 
-        {/* Grid of Certificates */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           {certs.map((cert, index) => (
             <div key={index} className="relative group">
               {/* Shadow */}
-              <div className="absolute inset-0 bg-black translate-x-[4px] translate-y-[4px] group-hover:translate-x-[6px] group-hover:translate-y-[6px] transition-all" />
+              <div className="absolute inset-0 bg-[#282825] translate-x-[6px] translate-y-[6px] group-hover:translate-x-[10px] group-hover:translate-y-[10px] transition-all" />
               
-              {/* Card Body */}
-              <div className="relative z-10 bg-white border-2 border-black p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1">
+              <div className="relative z-10 bg-white border-4 border-[#282825] p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1">
                 
-                <div className="flex items-center gap-5">
+                <div className="flex items-center gap-6">
                   {/* Decorative "Seal" Icon */}
-                  <div className="flex-shrink-0 w-12 h-12 bg-cyan-50 border-2 border-cyan-400 flex items-center justify-center">
-                    <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                  <div className="flex-shrink-0 w-16 h-16 bg-[#F7CB45] border-4 border-[#282825] flex items-center justify-center rotate-3 shadow-[2px_2px_0px_0px_#282825]">
+                    <svg className="w-8 h-8 text-[#282825]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                     </svg>
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-black uppercase tracking-tight text-black leading-tight">
+                    <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight text-[#282825] leading-none mb-2">
                       {cert.title}
                     </h3>
-                    <p className="text-[10px] font-black text-cyan-600 uppercase tracking-widest mt-1">
+                    <p className="text-xs font-black text-[#282825]/60 uppercase tracking-widest">
                       {cert.issuer} • {cert.date}
                     </p>
                   </div>
@@ -61,9 +57,9 @@ export default function CertificatesLight() {
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto text-center px-4 py-2 bg-black text-white text-[10px] font-black uppercase tracking-widest hover:bg-cyan-500 transition-colors"
+                  className="w-full md:w-auto text-center px-6 py-3 bg-[#282825] text-white text-sm font-black uppercase tracking-widest border-2 border-[#282825] hover:bg-[#F7CB45] hover:text-[#282825] transition-colors whitespace-nowrap"
                 >
-                  Verify →
+                  Verify
                 </a>
               </div>
             </div>

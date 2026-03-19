@@ -26,6 +26,13 @@ export default function Projects() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12">
 
           <ProjectCard
+            title="StoriesGPT-50M"
+            description="Designed and trained a 50M parameter GPT-style LLM from scratch on the TinyStories dataset. Built custom transformer blocks and optimized training."
+            tech="Python · PyTorch · Transformers · LLM"
+            github="https://github.com/Devashish-Mishra-2003/StoriesGPT_50M"
+          />
+
+          <ProjectCard
             title="NovusAI"
             description="Agentic RAG platform for biomedical research, orchestrating multiple autonomous agents for parallel retrieval and synthesis. Built async pipelines to reduce response latency and deployed as a cloud-ready FastAPI service."
             tech="FastAPI · React · Groq API · Supabase · Agentic RAG"

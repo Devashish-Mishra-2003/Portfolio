@@ -1,17 +1,11 @@
-type SkillChipProps = {
+interface SkillChipProps {
   label: string;
-};
+}
 
 export default function SkillChipLight({ label }: SkillChipProps) {
   return (
-    <span className="relative inline-block group shrink-0 font-sans">
-      {/* SHADOW LAYER - Solid Black */}
-      <span className="absolute inset-0 bg-black translate-x-[3px] translate-y-[3px] group-hover:translate-x-[1px] group-hover:translate-y-[1px] transition-all duration-75" />
-      
-      {/* MAIN CHIP */}
-      <span className="relative z-10 block border-2 border-black bg-white px-3 py-1 text-[10px] md:text-xs font-black uppercase tracking-widest text-black group-hover:bg-violet-600 group-hover:text-white transition-all duration-75 cursor-default">
-        {label}
-      </span>
-    </span>
+    <div className="bg-white border-2 border-[#282825] px-4 py-2 text-sm font-black uppercase text-[#282825] shadow-[3px_3px_0px_0px_#282825] hover:-translate-y-1 hover:shadow-[4px_5px_0px_0px_#282825] hover:bg-[#F7CB45] transition-all cursor-default relative group">
+      {label}
+    </div>
   );
 }

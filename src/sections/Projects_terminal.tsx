@@ -99,6 +99,12 @@ export default function Projects() {
 
   const projects = [
     {
+      title: "StoriesGPT-50M",
+      description: "Designed and trained a 50M parameter GPT-style LLM from scratch on the TinyStories dataset. Engineered custom transformer architecture.",
+      tech: ["Python", "PyTorch", "Transformers", "LLM"],
+      github: "https://github.com/Devashish-Mishra-2003/StoriesGPT_50M"
+    },
+    {
       title: "NovusAI",
       description: "Agentic RAG platform for biomedical research, orchestrating multiple autonomous agents for parallel retrieval and synthesis. Built async pipelines to reduce response latency and deployed as a cloud-ready FastAPI service.",
       tech: ["FastAPI", "React", "Groq API", "Supabase", "Agentic RAG"],

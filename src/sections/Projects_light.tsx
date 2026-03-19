@@ -8,6 +8,12 @@ export default function ProjectsLight() {
 
   const projectData = [
     {
+      title: "StoriesGPT-50M",
+      description: "Designed and trained a 50M parameter GPT-style LLM from scratch on the TinyStories dataset. Engineered custom transformer blocks and optimized training pipeline.",
+      tech: "Python · PyTorch · Transformers · LLM",
+      github: "https://github.com/Devashish-Mishra-2003/StoriesGPT_50M"
+    },
+    {
       title: "NovusAI",
       description: "Agentic RAG platform for biomedical research, orchestrating multiple autonomous agents for parallel retrieval and synthesis. Built async pipelines to reduce response latency.",
       tech: "FastAPI · React · Groq API · Supabase · Agentic RAG",
@@ -37,24 +43,23 @@ export default function ProjectsLight() {
   ];
 
   return (
-    <section id="projects" className="bg-[#fcfcfc] border-t-4 border-black">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-24">
+    <section id="projects" className="bg-[#F9F5F2] font-sans border-b-4 border-[#282825] relative overflow-hidden">
+      {/* Background Decorative Pattern */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-[#F7CB45] border-l-4 border-b-4 border-[#282825] translate-x-32 -translate-y-32 rotate-12 opacity-50 pointer-events-none" />
 
-        {/* Section Header */}
-        <div className="inline-block bg-violet-600 px-4 py-2 border-4 border-black mb-6">
-            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-white">
-              Works
-            </h2>
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8 py-24 relative z-10">
+        <div className="inline-block bg-[#B095FF] px-6 py-2 border-4 border-[#282825] mb-8 shadow-[6px_6px_0px_0px_#282825] -rotate-1">
+          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-[#282825]">
+            Works
+          </h2>
         </div>
 
-        {/* Description */}
-        <p className="text-lg md:text-xl font-bold text-black/60 max-w-2xl min-h-[4rem] leading-tight">
+        <p className="text-xl md:text-2xl font-bold text-[#282825]/80 max-w-3xl min-h-[5rem] leading-relaxed">
           {displayed}
-          <span className="animate-pulse ml-1 text-violet-600 font-black">|</span>
+          <span className="animate-pulse ml-2 text-[#F7CB45] bg-[#282825] px-1 font-black inline-block">_</span>
         </p>
 
-        {/* Grid */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-16">
+        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
           {projectData.map((project, idx) => (
             <ProjectCardLight key={idx} {...project} />
           ))}

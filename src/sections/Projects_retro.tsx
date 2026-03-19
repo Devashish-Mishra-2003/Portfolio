@@ -1,6 +1,14 @@
 export default function ProjectsRetro() {
   const projectFiles = [
     {
+      name: "StoriesGPT-50M.exe",
+      description: "Trained a 50M parameter GPT-style LLM from scratch on TinyStories dataset.",
+      size: "185 MB",
+      type: "AI Model",
+      tech: "PyTorch, Python",
+      link: "https://github.com/Devashish-Mishra-2003/StoriesGPT_50M"
+    },
+    {
       name: "NovusAI.exe",
       description: "Agentic RAG platform for biomedical research. Orchestrates multiple autonomous agents for parallel retrieval and synthesis.",
       size: "4.2 MB",

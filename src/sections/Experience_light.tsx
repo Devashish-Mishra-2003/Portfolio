@@ -31,55 +31,52 @@ export default function ExperienceLight() {
   ];
 
   return (
-    <section id="experience" className="bg-[#f8f9fa] py-24 font-sans border-t-4 border-black">
+    <section id="experience" className="bg-white py-24 font-sans border-b-4 border-[#282825]">
       <div className="max-w-[1400px] mx-auto px-4 md:px-8">
         
-        {/* Section Header */}
-        <div className="inline-block bg-yellow-400 px-4 py-2 border-4 border-black mb-6">
-            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-black">
-              Experience
-            </h2>
+        <div className="inline-block bg-[#F7CB45] px-6 py-2 border-4 border-[#282825] mb-8 shadow-[6px_6px_0px_0px_#282825] rotate-1">
+          <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tighter text-[#282825]">
+            Experience
+          </h2>
         </div>
 
-        {/* Description */}
-        <p className="text-lg md:text-xl font-bold text-black/60 max-w-2xl min-h-[4rem] leading-tight mb-20">
+        <p className="text-xl md:text-2xl font-bold text-[#282825]/80 max-w-3xl min-h-[5rem] leading-relaxed mb-24">
           {displayed}
-          <span className="animate-pulse ml-1 text-violet-600 font-black">|</span>
+          <span className="animate-pulse ml-2 text-[#282825] bg-[#F7CB45] px-1 font-black inline-block">_</span>
         </p>
 
-        {/* Timeline Container */}
-        <div className="relative border-l-4 border-black ml-4 md:ml-12 space-y-20 pb-10">
+        <div className="relative border-l-8 border-[#282825] ml-4 md:ml-12 space-y-20 pb-10">
           {experiences.map((exp, index) => (
             <div key={index} className="relative pl-8 md:pl-16">
               
-              {/* Timeline Node (The Circle) */}
-              <div className="absolute -left-[14px] top-0 w-6 h-6 bg-violet-600 border-4 border-black rounded-full z-20" />
+              {/* Timeline Node */}
+              <div className="absolute -left-[20px] top-6 w-8 h-8 bg-white border-4 border-[#282825] rounded-none z-20 shadow-[4px_4px_0px_0px_#282825]" />
 
-              {/* Date Badge */}
-              <div className="absolute -top-10 left-8 md:left-16">
-                <span className="bg-black text-white text-[10px] md:text-xs font-black uppercase tracking-widest px-3 py-1 border-2 border-black">
-                  {exp.period}
-                </span>
-              </div>
-
-              {/* Experience Card */}
               <div className="relative group max-w-4xl">
                 {/* Shadow */}
-                <div className="absolute inset-0 bg-black translate-x-[6px] translate-y-[6px] group-hover:translate-x-[8px] group-hover:translate-y-[8px] transition-all" />
+                <div className="absolute inset-0 bg-[#282825] translate-x-[8px] translate-y-[8px] group-hover:translate-x-[12px] group-hover:translate-y-[12px] transition-all" />
                 
-                {/* Main Card */}
-                <div className="relative z-10 bg-white border-4 border-black p-6 md:p-10 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1">
-                  <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tighter text-black">
-                    {exp.company}
-                  </h3>
-                  <p className="text-lg font-bold text-violet-600 uppercase tracking-wide mt-1">
-                    {exp.role}
-                  </p>
+                {/* Card */}
+                <div className="relative z-10 bg-[#F9F5F2] border-4 border-[#282825] p-8 md:p-12 transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1">
+                  
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-6">
+                    <div>
+                      <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-[#282825]">
+                        {exp.company}
+                      </h3>
+                      <p className="text-xl font-black text-white bg-[#282825] px-3 py-1 uppercase tracking-wider mt-3 inline-block border-2 border-[#282825]">
+                        {exp.role}
+                      </p>
+                    </div>
+                    <div className="bg-white text-[#282825] border-2 border-[#282825] px-4 py-2 text-sm font-black uppercase tracking-widest self-start md:-rotate-2 shadow-[2px_2px_0px_0px_#282825]">
+                      {exp.period}
+                    </div>
+                  </div>
 
-                  <ul className="mt-8 space-y-4">
+                  <ul className="mt-8 space-y-5">
                     {exp.points.map((point, i) => (
-                      <li key={i} className="flex gap-4 items-start text-gray-700 font-medium">
-                        <span className="text-violet-600 font-black mt-1">→</span>
+                      <li key={i} className="flex gap-4 items-start text-[#282825]/90 font-medium text-lg">
+                        <span className="text-[#F7CB45] font-black text-2xl leading-none mt-1" style={{ WebkitTextStroke: '1px #282825' }}>*</span>
                         <span>{point}</span>
                       </li>
                     ))}

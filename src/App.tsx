@@ -35,6 +35,7 @@ import HeroRetro from "./sections/Hero_retro";
 
 // 1. Update the Type
 type ThemeType = 'original' | 'terminal' | 'light' | 'retro';
+const THEMES: ThemeType[] = ['original', 'terminal', 'light', 'retro'];
 
 function App() {
   const [theme, setTheme] = useState<ThemeType>(() => {
@@ -42,10 +43,31 @@ function App() {
     return (saved as ThemeType) || "light";
   });
 
+  const [isFabOpen, setIsFabOpen] = useState(false);
+
   useEffect(() => {
     localStorage.setItem("portfolio-theme", theme);
     document.body.className = `theme-${theme}`;
   }, [theme]);
+
+  const changeTheme = (newTheme: ThemeType) => {
+    setTheme(newTheme);
+    setIsFabOpen(false);
+  };
+
+  const getFabStyle = () => {
+    switch(theme) {
+      case 'terminal':
+        return `w-14 h-14 bg-black border-2 border-[#00ff00] text-[#00ff00] shadow-[0_0_15px_rgba(0,255,0,0.3)] hover:bg-[#002200] rounded-none ${isFabOpen ? 'rotate-90' : 'rotate-0'}`;
+      case 'retro':
+        return `w-14 h-14 bg-[#c0c0c0] border-[3px] border-t-white border-l-white border-b-[#808080] border-r-[#808080] text-black rounded-none ${isFabOpen ? 'rotate-90 border-t-[#808080] border-l-[#808080] border-b-white border-r-white bg-[#e0e0e0]' : 'rotate-0 hover:bg-[#d0d0d0]'}`;
+      case 'original':
+        return `w-14 h-14 bg-[#1e1e1e] border border-white/20 text-white shadow-lg rounded-full hover:bg-[#2a2a2a] ${isFabOpen ? 'rotate-90 bg-[#333]' : 'rotate-0'}`;
+      case 'light':
+      default:
+        return `w-16 h-16 bg-[#F7CB45] border-[4px] border-[#282825] text-[#282825] shadow-[4px_4px_0px_0px_#282825] rounded-full hover:scale-105 ${isFabOpen ? 'rotate-90 bg-[#FF8BE6]' : 'rotate-0'}`;
+    }
+  };
 
   // 2. Mapping object - Note: Retro mode handles everything in HeroRetro
   const components = {
@@ -95,7 +117,7 @@ function App() {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${
-      theme === 'light' ? 'bg-[#fcfcfc]' : theme === 'retro' ? 'bg-[#3a6ea5]' : 'bg-black'
+      theme === 'light' ? 'bg-[#F9F5F2]' : theme === 'retro' ? 'bg-[#3a6ea5]' : 'bg-black'
     }`}>
       
       <Active.Nav />
@@ -107,36 +129,69 @@ function App() {
       <Active.Edu />
       <Active.Foot />
 
-      {/* --- THEME SWITCHER DOCK --- */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[2000] flex items-center gap-3 bg-black border-2 border-white p-2 shadow-[4px_4px_0px_0px_rgba(255,255,255,1)] md:bottom-10">
+      {/* --- THEME SWITCHER - EXPANDING FAB PALETTE --- */}
+      <div className="fixed bottom-6 right-6 z-[5000] flex flex-col items-end gap-3">
         
-        <button 
-          onClick={() => setTheme('original')}
-          className={`px-3 py-1 text-[10px] font-black uppercase transition-all ${theme === 'original' ? 'bg-white text-black' : 'text-white hover:bg-white/10'}`}
-        >
-          Classic
-        </button>
+        {/* Expanded Theme Buttons */}
+        <div className={`flex flex-col gap-3 transition-all duration-300 origin-bottom right-0 ${isFabOpen ? 'scale-100 opacity-100 translate-y-0 relative' : 'scale-50 opacity-0 translate-y-12 pointer-events-none absolute bottom-20'}`}>
+          
+          <button 
+            onClick={() => changeTheme('retro')}
+            className={`group flex items-center justify-end gap-3 hover:-translate-x-1 transition-transform`}
+          >
+            <span className="bg-[#282825] text-white text-xs font-black uppercase px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap hidden sm:block shadow-[2px_2px_0px_#282825]">Retro</span>
+            <div className={`w-12 h-12 rounded-full border-[3px] border-[#282825] bg-[#3a6ea5] flex items-center justify-center shadow-[3px_3px_0px_0px_#282825] ${theme === 'retro' ? 'ring-4 ring-[#F7CB45]' : ''}`} title="Retro">
+               <span className="font-serif italic text-white font-bold text-xs">W95</span>
+            </div>
+          </button>
 
-        <button 
-          onClick={() => setTheme('terminal')}
-          className={`px-3 py-1 text-[10px] font-black uppercase transition-all border-x-2 border-white/20 ${theme === 'terminal' ? 'bg-green-500 text-black border-green-500' : 'text-green-500 hover:bg-green-500/10'}`}
-        >
-          Terminal
-        </button>
+          <button 
+            onClick={() => changeTheme('light')}
+            className={`group flex items-center justify-end gap-3 hover:-translate-x-1 transition-transform`}
+          >
+            <span className="bg-[#282825] text-white text-xs font-black uppercase px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap hidden sm:block shadow-[2px_2px_0px_#282825]">Modern</span>
+            <div className={`w-12 h-12 rounded-full border-[3px] border-[#282825] bg-[#B095FF] flex items-center justify-center shadow-[3px_3px_0px_0px_#282825] ${theme === 'light' ? 'ring-4 ring-[#F7CB45]' : ''}`} title="Modern">
+               <span className="w-4 h-4 bg-[#F7CB45] border-2 border-[#282825] rounded-sm rotate-12" />
+            </div>
+          </button>
 
-        <button 
-          onClick={() => setTheme('light')}
-          className={`px-3 py-1 text-[10px] font-black uppercase transition-all ${theme === 'light' ? 'bg-violet-600 text-white' : 'text-violet-400 hover:bg-violet-600/10'}`}
-        >
-          Modern
-        </button>
+          <button 
+            onClick={() => changeTheme('terminal')}
+            className={`group flex items-center justify-end gap-3 hover:-translate-x-1 transition-transform`}
+          >
+            <span className="bg-[#282825] text-white text-xs font-black uppercase px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap hidden sm:block shadow-[2px_2px_0px_#282825]">Terminal</span>
+            <div className={`w-12 h-12 rounded-full border-[3px] border-[#282825] bg-black flex items-center justify-center shadow-[3px_3px_0px_0px_#282825] ${theme === 'terminal' ? 'ring-4 ring-[#F7CB45]' : ''}`} title="Terminal">
+               <span className="font-mono text-[#00ff00] font-bold tracking-tighter text-sm">{`>_`}</span>
+            </div>
+          </button>
 
-        {/* Retro Toggle */}
+          <button 
+            onClick={() => changeTheme('original')}
+            className={`group flex items-center justify-end gap-3 hover:-translate-x-1 transition-transform`}
+          >
+            <span className="bg-[#282825] text-white text-xs font-black uppercase px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap hidden sm:block shadow-[2px_2px_0px_#282825]">Classic</span>
+            <div className={`w-12 h-12 rounded-full border-[3px] border-white/30 bg-[#121010] flex items-center justify-center shadow-[3px_3px_0px_0px_rgba(255,255,255,0.2)] ${theme === 'original' ? 'ring-4 ring-white' : ''}`} title="Classic">
+               <div className="w-3 h-3 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)]" />
+            </div>
+          </button>
+
+        </div>
+
+        {/* Main Floating Toggle */}
         <button 
-          onClick={() => setTheme('retro')}
-          className={`px-3 py-1 text-[10px] font-black uppercase transition-all border-l-2 border-white/20 ${theme === 'retro' ? 'bg-[#245EDC] text-white' : 'text-blue-400 hover:bg-blue-600/10'}`}
+          onClick={() => setIsFabOpen(!isFabOpen)}
+          className={`relative z-50 flex items-center justify-center transition-all duration-300 active:scale-95 ${getFabStyle()}`}
+          title="Themes Palette"
         >
-          Retro
+          {isFabOpen ? (
+            <svg className="w-8 h-8 currentColor" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="3">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-8 h-8 currentColor" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+            </svg>
+          )}
         </button>
       </div>
 
