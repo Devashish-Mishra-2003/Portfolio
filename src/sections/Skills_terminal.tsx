@@ -9,7 +9,7 @@ export default function SkillsTerminal() {
   const skillGroups = [
     { title: "languages", skills: ["C++", "Python", "JavaScript", "TypeScript", "SQL"] },
     { title: "frameworks_graphics", skills: ["React", "Three.js", "FastAPI", "TensorFlow", "PyTorch", "SFML", "Tailwind CSS"] },
-    { title: "ai_computer_vision", skills: ["Computer Vision", "OpenCV", "MediaPipe", "CNNs", "XGBoost", "NLP", "Agentic RAG"] },
+    { title: "ai_computer_vision", skills: ["Computer Vision", "OpenCV", "CNNs", "XGBoost", "NLP", "Agentic RAG"] },
     { title: "cloud_devops", skills: ["AWS EC2", "AWS S3", "Cron", "Nginx", "Linux"] },
     { title: "databases", skills: ["PostgreSQL", "Supabase", "MongoDB", "MySQL", "SQLite", "Atlas"] },
     { title: "core_cs", skills: ["DSA", "OOP", "System Design", "DBMS", "Networking"] },

@@ -9,7 +9,7 @@ export default function SkillsLight() {
   const skillGroups = [
     { title: "Languages", bg: "bg-[#FF9B9B]", skills: ["C++", "Python", "JavaScript", "TypeScript", "SQL"] },
     { title: "Frameworks & Graphics", bg: "bg-[#B095FF]", skills: ["React", "Three.js", "FastAPI", "TensorFlow", "PyTorch", "SFML", "Tailwind CSS"] },
-    { title: "AI & Computer Vision", bg: "bg-[#6EC1DF]", skills: ["Computer Vision", "OpenCV", "MediaPipe", "CNNs", "XGBoost", "NLP", "Agentic RAG"] },
+    { title: "AI & Computer Vision", bg: "bg-[#6EC1DF]", skills: ["Computer Vision", "OpenCV", "CNNs", "XGBoost", "NLP", "Agentic RAG"] },
     { title: "Cloud & DevOps", bg: "bg-[#FFC65C]", skills: ["AWS EC2", "AWS S3", "Cron", "Nginx", "Linux"] },
     { title: "Databases", bg: "bg-[#71E0B3]", skills: ["PostgreSQL", "Supabase", "MongoDB", "MySQL", "SQLite", "Atlas"] },
     { title: "Core CS", bg: "bg-[#F7CB45]", skills: ["DSA", "OOP", "System Design", "DBMS", "Networking"] },
