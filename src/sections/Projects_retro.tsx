@@ -34,10 +34,10 @@ export default function ProjectsRetro() {
     },
     {
       name: "10_Seconds_Ahead.cpp",
-      description: "Strategy-based game simulation built in C++. Focuses on deterministic logic and performance-safe state updates.",
+      description: "A strategy-based game engine built with a custom real-time render loop, 2D coordinate matrices, and deterministic state updates. Engineered for low-latency, frame-safe simulation.",
       size: "856 KB",
       type: "C++ Source",
-      tech: "C++, SFML, Simulation",
+      tech: "C++, SFML, Real-Time Rendering, Coordinate Math, Simulation",
       link: "https://github.com/Devashish-Mishra-2003/10_Seconds_Ahead"
     }
   ];

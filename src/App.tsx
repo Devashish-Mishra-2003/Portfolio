@@ -40,7 +40,9 @@ const THEMES: ThemeType[] = ['original', 'terminal', 'light', 'retro'];
 function App() {
   const [theme, setTheme] = useState<ThemeType>(() => {
     const saved = localStorage.getItem("portfolio-theme");
-    return (saved as ThemeType) || "light";
+    return saved && THEMES.includes(saved as ThemeType)
+      ? (saved as ThemeType)
+      : "light";
   });
 
   const [isFabOpen, setIsFabOpen] = useState(false);
@@ -113,7 +115,7 @@ function App() {
     },
   };
 
-  const Active = components[theme];
+  const Active = components[theme] ?? components.light;
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${

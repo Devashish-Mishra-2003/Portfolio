@@ -22,13 +22,13 @@ export default function Skills() {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
 
           {[
-            { title: "Languages", skills: ["C++", "Python", "JavaScript", "SQL"] },
-            { title: "Frameworks", skills: ["React", "FastAPI", "TensorFlow", "PyTorch","Tailwind CSS","Mantine","Clerk"] },
+            { title: "Languages", skills: ["C++", "Python", "JavaScript", "TypeScript", "SQL"] },
+            { title: "Frameworks & Graphics", skills: ["React", "Three.js", "FastAPI", "TensorFlow", "PyTorch", "SFML", "Tailwind CSS"] },
+            { title: "AI & Computer Vision", skills: ["Computer Vision", "OpenCV", "MediaPipe", "CNNs", "XGBoost", "NLP", "Agentic RAG"] },
             { title: "Cloud & DevOps", skills: ["AWS EC2", "AWS S3", "Cron", "Nginx", "Linux"] },
-            { title: "Databases", skills: ["PostgreSQL", "Supabase", "MongoDB", "MySQL","SQLite","Atlas"] },
-            { title: "AI & ML", skills: ["CNNs", "XGBoost", "NLP", "Agentic RAG","GenAI","LLM","RAG"] },
-            { title: "Core CS", skills: ["DSA", "OOP", "System Design","DBMS","Networking"] },
-            { title: "Tools", skills: ["Git","GitHub", "Jupyter", "VS Code", "Kaggle", "Figma"] }
+            { title: "Databases", skills: ["PostgreSQL", "Supabase", "MongoDB", "MySQL", "SQLite", "Atlas"] },
+            { title: "Core CS", skills: ["DSA", "OOP", "System Design", "DBMS", "Networking"] },
+            { title: "Tools", skills: ["Git", "GitHub", "Blender", "VS Code", "Jupyter", "Figma"] }
           ].map((group, idx) => (
             <div key={idx} className="space-y-4">
               <div className="flex items-center gap-3 border-b-2 border-white pb-2">

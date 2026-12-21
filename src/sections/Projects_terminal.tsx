@@ -127,8 +127,8 @@ export default function Projects() {
     },
     {
       title: "10 Seconds Ahead",
-      description: "A strategy-based game built around time-constrained decision making, where players must predict and act 10 seconds into the future. Focused on game-state simulation, deterministic logic, and performance-safe updates.",
-      tech: ["C++", "Game Logic", "Simulation", "Deterministic Systems"],
+      description: "A strategy-based game engine built with a custom real-time render loop, 2D coordinate matrices, and deterministic state updates. Engineered for low-latency, frame-safe simulation.",
+      tech: ["C++", "SFML", "Real-Time Rendering", "Coordinate Math", "Simulation"],
       github: "https://github.com/Devashish-Mishra-2003/10_Seconds_Ahead"
     }
   ];

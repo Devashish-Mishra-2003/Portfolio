@@ -1,9 +1,12 @@
 export default function SkillsRetro() {
   const skillCategories = [
-    { title: "Languages", skills: ["C++", "Python", "JavaScript", "SQL"] },
-    { title: "AI & ML", skills: ["CNNs", "XGBoost", "NLP", "Agentic RAG", "GenAI", "LLM", "RAG"] },
-    { title: "Cloud", skills: ["AWS EC2", "AWS S3", "Nginx", "Linux", "Terraform"] },
-    { title: "Databases", skills: ["PostgreSQL", "Supabase", "MongoDB", "MySQL"] },
+    { title: "Languages", skills: ["C++", "Python", "JavaScript", "TypeScript", "SQL"] },
+    { title: "Frameworks & Graphics", skills: ["React", "Three.js", "FastAPI", "TensorFlow", "PyTorch", "SFML", "Tailwind CSS"] },
+    { title: "AI & Computer Vision", skills: ["Computer Vision", "OpenCV", "MediaPipe", "CNNs", "XGBoost", "NLP", "Agentic RAG"] },
+    { title: "Cloud & DevOps", skills: ["AWS EC2", "AWS S3", "Cron", "Nginx", "Linux"] },
+    { title: "Databases", skills: ["PostgreSQL", "Supabase", "MongoDB", "MySQL", "SQLite", "Atlas"] },
+    { title: "Core CS", skills: ["DSA", "OOP", "System Design", "DBMS", "Networking"] },
+    { title: "Tools", skills: ["Git", "GitHub", "Blender", "VS Code", "Jupyter", "Figma"] },
   ];
 
   return (
